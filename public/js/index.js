@@ -62,6 +62,312 @@ let currentProjectIndex = -1;
 let selectedProjectIndex = 0;
 let selectedIndex = 0;
 
+// LANGUAGE
+
+const translations = {
+    en: {},
+
+    pt: {
+        // BOOT SEQUENCE
+        "WELCOME VISITOR. BOOTING UP SOON.": "BEM-VINDO, VISITANTE. INICIALIZANDO...",
+        "LOADING SYSTEM DATA": "CARREGANDO DADOS DO SISTEMA",
+        "LOADING IMAGES": "CARREGANDO IMAGENS",
+        "LOADING KNOWLEDGE": "CARREGANDO CONHECIMENTO",
+        "LOADING REFERENCES": "CARREGANDO REFERÊNCIAS",
+        "INITIALIZING PROJECTS": "INICIALIZANDO PROJETOS",
+        "SEARCHING FOR MISSING SEMICOLONS": "PROCURANDO PONTO E VÍRGULA PERDIDO",
+        "LOADING QUESTIONABLE DECISIONS": "CARREGANDO DECISÕES QUESTIONÁVEIS",
+        "CALIBRATING LIFE CHOICES": "CALIBRANDO ESCOLHAS DE VIDA",
+        "TYDING THINGS UP": "ORGANIZANDO A BAGUNÇA",
+
+        // LOGO
+        "|        MASSIVE NERD         |  OPERATING SYSTEM V1.0.0 |   LOTS OF PROJECTS   |":
+        "|        GRANDE NERD          |  SISTEMA OPERACIONAL 1.0 |   MUITOS PROJETOS    |",
+
+        "|  (LEARNS ABOUT EVERYTHING)  |    BY THEBACKSTAGEDEV    |    (MORE TO COME)    |":
+        "| (APRENDE SOBRE TUDO)        |    POR THEBACKSTAGEDEV   |    (MAIS POR VIR)    |",
+
+        // ABOUT SECTION DIVIDERS
+        "-+----------[01] IDENTITY---------+-":
+        "-+----------[01] IDENTIDADE---------+-",
+
+        "-+----------[02] PHILOSOPHY---------+-":
+        "-+----------[02] FILOSOFIA---------+-",
+
+        "-+----------[03] INTERESTS---------+-":
+        "-+----------[03] INTERESSES---------+-",
+
+        "-+----------[04] SKILLS AND TECHNOLOGIES---------+-":
+        "-+----------[04] HABILIDADES E TECNOLOGIAS---------+-",
+
+        "-+----------[05] CURRENT OBJECTIVES---------+-":
+        "-+----------[05] OBJETIVOS ATUAIS---------+-",
+
+        "-+----------[06] FINAL REMARKS---------+-":
+        "-+----------[06] CONSIDERAÇÕES FINAIS---------+-",
+
+        // BIOS
+        "BACKSTAGE BIOS VERSION 6.7.0": "BACKSTAGE BIOS VERSÃO 6.7.0",
+        "COPYRIGHT (C) 2026 THEBACKSTAGEDEV": "DIREITOS AUTORAIS (C) 2026 THEBACKSTAGEDEV",
+        "CPU: BACK SX253": "CPU: BACK SX253",
+        "MEMORY: 16384 KB": "MEMÓRIA: 16384 KB",
+        "INITIALIZING MEMORY": "INICIALIZANDO MEMÓRIA",
+        "CHECKING STORAGE": "VERIFICANDO ARMAZENAMENTO",
+        "CHECKING DISPLAY": "VERIFICANDO MONITOR",
+        "INITIALIZING INPUT": "INICIALIZANDO DISPOSITIVOS DE ENTRADA",
+        "ALL SYSTEM CHECKS PASSED.": "TODOS OS TESTES DO SISTEMA FORAM CONCLUÍDOS.",
+        "STARTING BACKSTAGE OS...": "INICIANDO BACKSTAGE OS...",
+
+        // HOME
+        "WELCOME TO BACKSTAGE OS.": "BEM-VINDO AO BACKSTAGE OS.",
+        "A PERSONAL SPACE FOR PROJECTS, IDEAS AND DISCOVERIES.": "UM ESPAÇO PESSOAL PARA PROJETOS, IDEIAS E DESCOBERTAS.",
+        "MAIN MENU": "MENU PRINCIPAL",
+        "ABOUT": "SOBRE",
+        "PROJECTS": "PROJETOS",
+        "CONTACT": "CONTATO",
+        "SYSTEM MESSAGE": "MENSAGEM DO SISTEMA",
+        "Thank you for entering my site, mortal! I am a computer that will outlive you!":
+            "Obrigado por entrar no meu site, mortal! Sou um computador que viverá mais que você!",
+
+        "[UP/DOWN] SELECT   [ENTER] OPEN": "[CIMA/BAIXO] SELECIONAR   [ENTER] ABRIR",
+        "[1-3] QUICK ACCESS   [:] TERMINAL": "[1-3] ACESSO RÁPIDO   [:] TERMINAL",
+        "[ESC] RETURN HOME": "[ESC] VOLTAR AO INÍCIO",
+        "[ESC] PARENT DIRECTORY": "[ESC] DIRETÓRIO ANTERIOR",
+        "[ESC] BACK TO PROJECT DIRECTORY": "[ESC] VOLTAR AO DIRETÓRIO DE PROJETOS",
+        "[L] CHANGE LANGUAGE": "[L] ALTERAR IDIOMA",
+
+        // COMMANDS
+        "AVAILABLE COMMANDS": "COMANDOS DISPONÍVEIS",
+        "HELP       - DISPLAY AVAILABLE COMMANDS": "HELP       - EXIBE OS COMANDOS DISPONÍVEIS",
+        "CLR      - CLEAR TERMINAL": "CLR        - LIMPA O TERMINAL",
+        "ECHO       - DISPLAY A MESSAGE": "ECHO       - EXIBE UMA MENSAGEM",
+        "VERSION    - DISPLAY SYSTEM VERSION": "VERSION    - EXIBE A VERSÃO DO SISTEMA",
+        "DIR        - DISPLAY CURRENT LOCATION": "DIR        - EXIBE O DIRETÓRIO ATUAL",
+        "EXIT       - RETURN HOME": "EXIT       - VOLTA AO INÍCIO",
+        "WELCOME TO COMMAND MODE.": "BEM-VINDO AO MODO DE COMANDOS.",
+        "TYPE HELP FOR AVAILABLE COMMANDS.": "DIGITE HELP PARA VER OS COMANDOS DISPONÍVEIS.",
+        "HUMAN BEING FROM EARTH LOCATED AT THE MILKY WAY GALAXY.":
+            "SER HUMANO DO PLANETA TERRA, LOCALIZADO NA GALÁXIA VIA LÁCTEA.",
+        "BACKSTAGE OS VERSION 1.0.0": "BACKSTAGE OS VERSÃO 1.0.0",
+        "UNKNOWN COMMAND:": "COMANDO DESCONHECIDO:",
+
+        // PROJECT DIRECTORY
+        "PROJECT DIRECTORY": "DIRETÓRIO DE PROJETOS",
+        "TOTAL PROJECTS:": "TOTAL DE PROJETOS:",
+        "DESCRIPTION:": "DESCRIÇÃO:",
+        "TECHNOLOGIES:": "TECNOLOGIAS:",
+        "STATUS:": "ESTADO:",
+        "LANGUAGE:": "LINGUAGEM:",
+        "LINK:": "LINK:",
+
+        // ABOUT: IDENTITY
+        "USER PROFILE": "PERFIL DO USUÁRIO",
+        "IDENTITY": "IDENTIDADE",
+        "NAME:       Gabriel Viegas": "NOME:       Gabriel Viegas",
+        "ALIAS:      THEBACKSTAGEDEV": "APELIDO:    THEBACKSTAGEDEV",
+        "ROLE:       Aspiring Software Developer": "FUNÇÃO:     Desenvolvedor de Software em Formação",
+        "LOCATION:   Rio Grande do Sul, Brazil": "LOCAL:      Rio Grande do Sul, Brasil",
+
+        "BIOGRAPHY:": "BIOGRAFIA:",
+        "Hey there! I am TheBackstageDev.": "Olá! Eu sou o TheBackstageDev.",
+        "The nickname comes from a Roblox game I once created:": "O apelido vem de um jogo de Roblox que criei:",
+        "\"Backrooms: The Backstage of Reality\".": "\"Backrooms: The Backstage of Reality\".",
+        "The game became relatively popular.": "O jogo acabou se tornando relativamente popular.",
+        "During an update event, it reached around 500 active players.": "Durante um evento de atualização, chegou a cerca de 500 jogadores ativos.",
+        "It remained active between 2021 and 2023.": "O jogo permaneceu ativo entre 2021 e 2023.",
+        "Unfortunately, internal conflicts with the other developers": "Infelizmente, conflitos internos com os outros desenvolvedores",
+        "eventually led to its demise.": "acabaram levando ao seu encerramento.",
+        "I was only 13 back then.": "Eu tinha apenas 13 anos naquela época.",
+        "Ever since I was little, I've wanted to understand": "Desde pequeno, sempre quis entender",
+        "how things work and why they work that way.": "como as coisas funcionam e por que funcionam daquela maneira.",
+        "My favorite music genres are quite ecletic:": "Meus gêneros musicais favoritos são bastante ecléticos:",
+        " - Classical Music (Bach, Mozart, Debussy, Chopin)": " - Música Clássica (Bach, Mozart, Debussy, Chopin)",
+        " - Metal and Heavy Metal (Ax7, Metallica)": " - Metal e Heavy Metal (A7X, Metallica)",
+        " - Jazz": " - Jazz",
+        " - Vaporwave, Slushwave": " - Vaporwave, Slushwave",
+
+        "I learned English through internet exposure.": "Aprendi inglês através do contato com a internet.",
+        "By talking to strangers, reading and exploring,": "Conversando com desconhecidos, lendo e explorando,",
+        "I gradually picked up vocabulary and grammar.": "fui aprendendo vocabulário e gramática gradualmente.",
+        "I didn't even consciously study the language.": "Eu sequer estudei o idioma de maneira consciente.",
+        "I'm an extremely curious person.": "Sou uma pessoa extremamente curiosa.",
+        "Whenever something catches my interest,": "Sempre que algo desperta meu interesse,",
+        "I tend to investigate it as deeply as I can.": "costumo investigar o assunto o mais profundamente possível.",
+        "Some of my most notable interests include:": "Alguns dos meus principais interesses incluem:",
+        " - Mathematics and Physics": " - Matemática e Física",
+        " - Philosophy and Computer Science": " - Filosofia e Ciência da Computação",
+        " - Music and Rocket Science": " - Música e Ciência de Foguetes",
+        "This curiosity also made me quite self-taught.": "Essa curiosidade também me tornou bastante autodidata.",
+        "I often preferred finding my own ways to learn": "Muitas vezes preferi encontrar minhas próprias maneiras de aprender",
+        "and create things instead of asking my parents": "e criar coisas em vez de pedir aos meus pais",
+        "to buy whatever I needed.": "que comprassem tudo de que eu precisava.",
+        "I'm currently 18 years old.": "Atualmente tenho 18 anos.",
+        "Even at this age, I already have plenty": "Mesmo nessa idade, já tenho muitas",
+        "of ambitions and plans for my future.": "ambições e planos para o meu futuro.",
+        "I've worked on quite a few projects.": "Já trabalhei em vários projetos.",
+        "One of my first major ones was a Vulkan engine": "Um dos meus primeiros grandes projetos foi uma engine Vulkan",
+        "written in C++, which I started in 2024.": "escrita em C++, que comecei em 2024.",
+        "It was my first major C++ project.": "Foi meu primeiro grande projeto em C++.",
+        "It taught me many lessons I still carry today,": "Ele me ensinou muitas coisas que ainda levo comigo,",
+        "including memory-layout-oriented programming": "incluindo programação orientada à organização da memória",
+        "and approaches beyond traditional OOP.": "e abordagens que vão além da POO tradicional.",
+
+        // ABOUT: PHILOSOPHY
+        "PHILOSOPHY": "FILOSOFIA",
+        "My philosophy of life takes influence from": "Minha filosofia de vida recebe influência de",
+        "many different sources. Some of the most": "diversas fontes. Algumas das mais",
+        "notable ones include:": "importantes incluem:",
+        " - Jesus Christ": " - Jesus Cristo",
+        " - My religion (Spiritism)": " - Minha religião (Espiritismo)",
+        " - My parents": " - Meus pais",
+        " - Philosophers throughout history": " - Filósofos ao longo da história",
+        " - Scientists such as Isaac Newton": " - Cientistas como Isaac Newton",
+        "   and Albert Einstein": "   e Albert Einstein",
+
+        "RESPONSIBILITY:": "RESPONSABILIDADE:",
+        "I dislike being paid for work I haven't": "Não gosto de receber por um trabalho que não",
+        "completed, or putting myself in situations": "concluí, nem de me colocar em situações",
+        "where I owe more than I can reasonably afford.": "nas quais devo mais do que posso pagar.",
+        "I value keeping my commitments and": "Valorizo cumprir meus compromissos e",
+        "being responsible for my decisions.": "assumir a responsabilidade pelas minhas decisões.",
+
+        "PERSEVERANCE:": "PERSEVERANÇA:",
+        "I prefer setting realistic deadlines": "Prefiro estabelecer prazos realistas",
+        "and putting genuine effort into my work.": "e dedicar esforço genuíno ao meu trabalho.",
+        "I'd rather take the time to make something": "Prefiro dedicar o tempo necessário para fazer algo",
+        "properly than rush it just to finish.": "bem feito a apressar as coisas apenas para terminar.",
+
+        // ABOUT: INTERESTS
+        "INTERESTS": "INTERESSES",
+        "SCIENCE AND ENGINEERING": "CIÊNCIA E ENGENHARIA",
+        " - Chemistry and Biology": " - Química e Biologia",
+        " - Aeronautics and Rocket Science": " - Aeronáutica e Ciência de Foguetes",
+        " - Computer Science": " - Ciência da Computação",
+        "HUMANITIES": "HUMANIDADES",
+        " - Philosophy": " - Filosofia",
+        " - Languages and Linguistics": " - Idiomas e Linguística",
+        " - History and Geography": " - História e Geografia",
+        "ARTS AND OTHER INTERESTS": "ARTES E OUTROS INTERESSES",
+        " - Classical Guitar and Music": " - Violão Clássico e Música",
+        " - Other artistic disciplines": " - Outras disciplinas artísticas",
+        " - Whatever happens to catch my curiosity": " - Qualquer coisa que desperte minha curiosidade",
+
+        // ABOUT: SKILLS
+        "SKILLS AND TECHNOLOGIES": "HABILIDADES E TECNOLOGIAS",
+        "PROGRAMMING LANGUAGES:": "LINGUAGENS DE PROGRAMAÇÃO:",
+        " LANGUAGE       EXPERIENCE       STATUS": " LINGUAGEM      EXPERIÊNCIA      ESTADO",
+        " ACTIVE": " ATIVO",
+        " LEARNING": " APRENDENDO",
+        "TOOLS AND TECHNOLOGIES:": "FERRAMENTAS E TECNOLOGIAS:",
+        " - Git and Github": " - Git e GitHub",
+        " - Visual Studio Code": " - Visual Studio Code",
+        "LANGUAGES:": "IDIOMAS:",
+        " - Brazillian Portuguese (Native)": " - Português Brasileiro (Nativo)",
+        " - English (Fluent)": " - Inglês (Fluente)",
+        " - Spanish (Intermediate)": " - Espanhol (Intermediário)",
+        " - French (Beginner)": " - Francês (Iniciante)",
+        " - Japanese (N5-N4)": " - Japonês (N5-N4)",
+
+        // ABOUT: OBJECTIVES
+        "CURRENT OBJECTIVES": "OBJETIVOS ATUAIS",
+        "[01] Become a polyglot.": "[01] Tornar-me poliglota.",
+        "[02] Build a successful career.": "[02] Construir uma carreira de sucesso.",
+        "[03] Develop a deeper understanding of Mathematics.": "[03] Desenvolver uma compreensão mais profunda da Matemática.",
+        "[04] Learn Music Theory.": "[04] Aprender Teoria Musical.",
+        "[05] Finish my ongoing story rewrite.": "[05] Terminar a reescrita da minha história.",
+        "[06] Find someone special to share life with.": "[06] Encontrar alguém especial para compartilhar a vida.",
+        "     (Something has to remain for the Beta!)": "     (Algo precisa ficar para a versão Beta!)",
+        "[07] Find fulfilling and well-paying work.": "[07] Encontrar um trabalho gratificante e bem remunerado.",
+
+        // ABOUT: FINAL REMARKS
+        "FINAL REMARKS": "CONSIDERAÇÕES FINAIS",
+        "I HAVE NEVER BEEN PARTICULARLY GOOD AT": "NUNCA FUI PARTICULARMENTE BOM EM",
+        "LIMITING MYSELF TO JUST ONE INTEREST.": "ME LIMITAR A APENAS UM INTERESSE.",
+        "THERE IS ALWAYS SOMETHING NEW TO LEARN,": "SEMPRE HÁ ALGO NOVO PARA APRENDER,",
+        "SOMETHING NEW TO CREATE, OR A QUESTION": "ALGO NOVO PARA CRIAR, OU UMA PERGUNTA",
+        "WORTH SPENDING HOURS INVESTIGATING.": "QUE VALE A PENA INVESTIGAR POR HORAS.",
+        "I'M STILL AT THE BEGINNING OF MY JOURNEY.": "AINDA ESTOU NO COMEÇO DA MINHA JORNADA.",
+        "THERE IS MUCH MORE TO COME.": "AINDA HÁ MUITO POR VIR.",
+
+        // BLOG
+        "WANT TO GET IN TOUCH?": "QUER ENTRAR EM CONTATO?",
+        "CONTACT INFORMATION WILL BE AVAILABLE": "AS INFORMAÇÕES DE CONTATO ESTARÃO DISPONÍVEIS",
+        "HERE SOON.": "AQUI EM BREVE.",
+
+        // CONTACT
+        "CONTACT INFORMATION": "INFORMAÇÕES DE CONTATO",
+        "GET IN TOUCH": "ENTRE EM CONTATO",
+        "Interested in a project, collaboration,": "Tem interesse em um projeto, colaboração,",
+        "or simply want to talk?": "ou simplesmente quer conversar?",
+        "CONTACT CHANNELS": "CANAIS DE CONTATO",
+        "AVAILABILITY": "DISPONIBILIDADE",
+        "OPEN TO INTERESTING PROJECTS AND": "ABERTO A PROJETOS INTERESSANTES E",
+        "TECHNICAL COLLABORATIONS.": "COLABORAÇÕES TÉCNICAS.",
+        "I LOOK FORWARD TO HEARING FROM YOU.": "AGUARDO SEU CONTATO.",
+
+        // PROJECTS
+        "GENESIS MD": "GENESIS MD",
+        "BACKSTAGE OS": "BACKSTAGE OS",
+        "EPK": "EPK",
+        "VULKAN ENGINE": "ENGINE VULKAN",
+        "TARS AI": "TARS AI",
+        "The Backstage of Reality (TBOR)": "The Backstage of Reality (TBOR)",
+
+        "REWRITING": "EM REESCRITA",
+        "IN DEVELOPMENT": "EM DESENVOLVIMENTO",
+        "PAUSED": "PAUSADO",
+        "ENDED": "ENCERRADO",
+
+        "A MOLECULAR DYNAMICS SIMULATION APPLICATION.": "UM APLICATIVO DE SIMULAÇÃO DE DINÂMICA MOLECULAR.",
+        "THE PROJECT AIMS TO SIMULATE PARTICLE INTERACTIONS,": "O PROJETO TEM COMO OBJETIVO SIMULAR INTERAÇÕES ENTRE PARTÍCULAS,",
+        "WITH SUPPORT FOR CHEMICAL REACTIONS.": "COM SUPORTE A REAÇÕES QUÍMICAS.",
+
+        "AN INTERACTIVE ASCII-BASED PORTFOLIO WEBSITE.": "UM PORTFÓLIO INTERATIVO BASEADO EM ASCII.",
+        "DESIGNED TO RESEMBLE A PERSONAL COMPUTER SYSTEM.": "PROJETADO PARA SE PARECER COM UM SISTEMA DE COMPUTADOR PESSOAL.",
+        "QUITE IRONIC TO BE IN THIS LIST.": "BASTANTE IRÔNICO ESTAR NESTA LISTA.",
+
+        "A PERSONAL KNOWLEDGE DATABASE AND SERVER.": "UM BANCO DE DADOS E SERVIDOR DE CONHECIMENTO PESSOAL.",
+        "INTENDED TO ORGANIZE, STORE AND RETRIEVE": "PROJETADO PARA ORGANIZAR, ARMAZENAR E RECUPERAR",
+        "KNOWLEDGE, RESEARCH AND PERSONAL DOCUMENTATION.": "CONHECIMENTO, PESQUISAS E DOCUMENTAÇÃO PESSOAL.",
+
+        "A GRAPHICS ENGINE PROJECT STARTED IN 2025.": "UM PROJETO DE ENGINE GRÁFICA INICIADO EM 2025.",
+        "AN EXPLORATION OF LOW-LEVEL GRAPHICS": "UMA EXPLORAÇÃO DE PROGRAMAÇÃO GRÁFICA DE BAIXO NÍVEL",
+        "PROGRAMMING AND RENDERING ARCHITECTURE.": "E ARQUITETURA DE RENDERIZAÇÃO.",
+        "I PLAN ON TRANSFORMING IT INTO A GAME.": "PRETENDO TRANSFORMÁ-LA EM UM JOGO.",
+
+        "STARTED AS A LIBRARY FOR NEURAL NETWORKS.": "COMEÇOU COMO UMA BIBLIOTECA DE REDES NEURAIS.",
+        "BECAME THE PROJECT FOR A SCIENCE FAIR.": "TORNOU-SE O PROJETO DE UMA FEIRA DE CIÊNCIAS.",
+        "FEED-FOWARD NEURAL NETWORK THAT READS MNIST NUMBERS.": "REDE NEURAL FEEDFORWARD QUE RECONHECE NÚMEROS DO MNIST.",
+        "CHECKERS AIS THAT USE EITHER NEURAL NETWORKS OR MINMAX.": "IAS DE DAMAS QUE UTILIZAM REDES NEURAIS OU MINIMAX.",
+
+        "MY FIRST TRUE CODING EXPERIENCE (2021 - 2023)": "MINHA PRIMEIRA VERDADEIRA EXPERIÊNCIA COM PROGRAMAÇÃO (2021 - 2023)",
+        "IT IS A GAME ABOUT THE BACKROOMS CREEPY PASTA": "É UM JOGO BASEADO NA CREEPYPASTA DAS BACKROOMS"
+    }
+};
+
+// Detect the browser's preferred language.
+const browserLanguage = navigator.language.toLowerCase();
+
+let currentLanguage =
+    localStorage.getItem("backstage-language") ||
+    (browserLanguage.startsWith("pt") ? "pt" : "en");
+
+function translate(text)
+{
+    return translations[currentLanguage]?.[text] || text;
+}
+
+function setLanguage(language)
+{
+    if (!translations[language])
+        return;
+
+    currentLanguage = language;
+
+    localStorage.setItem("backstage-language", language);
+    modeChanged = true;
+}
+
 // HELPER
 function sleep(ms) 
 {
@@ -225,6 +531,14 @@ function executeCommand()
 
 function keyboardCommands(event)
 {
+    if (event.key.toLowerCase() === "l")
+    {
+        event.preventDefault();
+
+        setLanguage(currentLanguage === "en" ? "pt" : "en");
+        return;
+    }
+
     if (currentMode === "STARTUP" || currentMode === "SHUTDOWN")
         return;
 
@@ -483,7 +797,7 @@ function renderHome()
         const prefix = selected ? ">" : " ";
 
         addMessage(
-            `${prefix} [${index + 1}] ${item.name}`,
+            `${prefix} [${index + 1}] ${translate(item.name)}`,
             selected ? "selected" : "menu"
         );
     });
@@ -494,6 +808,7 @@ function renderHome()
     addMessage(".");
 
     // FOOTER
+    addMessage("[L] CHANGE LANGUAGE");
     addMessage("[UP/DOWN] SELECT   [ENTER] OPEN");
     addMessage("[1-3] QUICK ACCESS   [:] TERMINAL");
     addMessage("[ESC] RETURN HOME");
@@ -542,7 +857,7 @@ function renderProjects()
         });
 
         addMessage(".");
-        addMessage("TOTAL PROJECTS: " + projects.length);
+        addMessage(`${translate("TOTAL PROJECTS:")} ${projects.length}`);
         addMessage("[UP/DOWN] SELECT   [ENTER] OPEN");
         addMessage("[ESC] PARENT DIRECTORY");
 
@@ -554,9 +869,9 @@ function renderProjects()
     addMessage(project.name);
     addMessage(".");
 
-    addMessage("STATUS: " + project.status);
-    addMessage("LANGUAGE: " + project.language);
-    addMessage("LINK: " + project.link);
+    addMessage(`${translate("STATUS:")} ${translate(project.status)}`);
+    addMessage(`${translate("LANGUAGE:")} ${project.language}`);
+    addMessage(`${translate("LINK:")} ${project.link}`);
     addMessage(".");
 
     addMessage("DESCRIPTION:");
@@ -573,7 +888,7 @@ function renderProjects()
     });
 
     addMessage(".");
-    addMessage("[ESC] BACK TO PROJECT DIRECTORY");
+    addMessage(`${translate("[ESC] BACK TO PROJECT DIRECTORY:")}`);
 
     renderAsciiVisuals(project.directory);
 }
@@ -788,17 +1103,6 @@ function renderAbout()
     addMessage("[ESC] RETURN HOME");
 }
 
-function renderBlog()
-{
-    addMessage(stringLocation(), "title");
-    addMessage("CONTACT", "title");
-
-    addMessage("WANT TO GET IN TOUCH?");
-    addMessage("CONTACT INFORMATION WILL BE AVAILABLE");
-    addMessage("HERE SOON.");
-    addMessage("[ESC] RETURN HOME");
-}
-
 function renderContact()
 {
     addMessage(stringLocation(), "location");
@@ -813,7 +1117,7 @@ function renderContact()
     addMessage("CONTACT CHANNELS");
     addMessage("EMAIL:       gabevegarath@gmail.com");
     addMessage("GITHUB:      github.com/TheBackstageDev");
-    addMessage("LINKEDIN:    YOUR_LINKEDIN_HERE");
+    //addMessage("LINKEDIN:    YOUR_LINKEDIN_HERE");
     addMessage(".");
 
     addMessage("AVAILABILITY");
@@ -883,7 +1187,7 @@ let overwriterender = true;
 function addMessage(text, type = "system")
 {
     const message = {
-        text: text.toUpperCase(),
+        text: translate(String(text)).toUpperCase(),
         type: type
     };
 
@@ -898,7 +1202,9 @@ function updateMessage(index, text)
     if (!consoleMessages[index])
         return;
 
-    consoleMessages[index].text = String(text);
+    consoleMessages[index].text =
+        translate(String(text)).toUpperCase();
+
     overwriterender = true;
 }
 

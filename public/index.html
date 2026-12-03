@@ -7,11 +7,27 @@
         <title>TheBackstageDev's Tavern</title>
     </head>
     <body>
-        <svg class="crt-filter" width="128" height="128" style="display: none;">
+        <svg width="128" height="128" style="display: none;">
             <defs>
-                <filter class="crt">
-                    <feimage href="./assets/sphere.png" result="map"/>
-                    <feDisplacementMap in="SourceGraphic" in2="map" scale="210" xChannelSelector="R" yChannelSelector="G" result="distorted"/>
+                <filter id="crt-filter">
+                    <feImage
+                        href="assets/sphere.png"
+                        result="map"
+                        x="0"
+                        y="0"
+                        width="100%"
+                        height="100%"
+                        preserveAspectRatio="none"
+                    />
+
+                    <feDisplacementMap
+                        in="SourceGraphic"
+                        in2="map"
+                        scale="510"
+                        xChannelSelector="R"
+                        yChannelSelector="G"
+                        result="distorted"
+                    />
                 </filter>
             </defs>
         </svg>
