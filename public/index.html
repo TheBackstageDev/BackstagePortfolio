@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css/styles.css">
+        <title>TheBackstageDev's Tavern</title>
+    </head>
+    <body>
+        <svg class="crt-filter" width="128" height="128" style="display: none;">
+            <defs>
+                <filter class="crt">
+                    <feimage href="./assets/sphere.png" result="map"/>
+                    <feDisplacementMap in="SourceGraphic" in2="map" scale="210" xChannelSelector="R" yChannelSelector="G" result="distorted"/>
+                </filter>
+            </defs>
+        </svg>
+        <main>
+            <div id="crt-screen" class="none">
+                <div id="console-output"></div>
+                <canvas id="ascii-canvas"></canvas>
+            </div>
+
+            <div id="scan-line" class="none"></div>
+
+            <div id="crt-glass">
+                <img src="assets/crtscreen.png" alt="CRT monitor">
+                <button id="power-button" aria-label="Power on BACKSTAGE OS" title="Power on"></button>
+            </div>
+        </main>
+         <p id="boottext" class="title" style="position: absolute; bottom: 40%;">Press the power button to boot up the BACKSTAGE OS portfolio.</p>
+    </body>
+
+    <audio id="fan-sound" src="assets/sounds/fan.mp3" loop preload="auto"></audio>
+    <audio id="boot-sound" src="assets/sounds/boot.mp3" preload="auto"></audio>
+    <audio id="startup-sound" src="assets/sounds/startup.mp3" preload="auto"></audio>
+    <audio id="click-sound" src="assets/sounds/click.mp3" preload="auto"></audio>
+
+    <script src="js/asciiconverter.js"></script>
+    <script src="js/pageVisuals.js"></script>
+    <script src="js/filesystem.js"></script>
+    <script src="js/index.js"></script>
+</html>

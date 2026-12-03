@@ -1,0 +1,25 @@
+{
+  "name": "backstageportfolio",
+  "version": "1.0.0",
+  "description": "My Portfolio",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheBackstageDev/BackstagePortfolio.git"
+  },
+  "author": "Me",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/TheBackstageDev/BackstagePortfolio/issues"
+  },
+  "homepage": "https://github.com/TheBackstageDev/BackstagePortfolio#readme",
+  "keywords": [],
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  }
+}
