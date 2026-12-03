@@ -16,17 +16,17 @@ const logo = [
 ];
 
 const begalogo = [
-    String.raw`      ___           ___           ___           ___           ___           ___ `,
-    String.raw`     /\  \         /\  \         /\  \         /\__\         /\  \         /\  \ `,
-    String.raw`     \:\  \       /::\  \       /::\  \       /::|  |       /::\  \       /::\  \ `,
-    String.raw`      \:\  \     /:/\:\  \     /:/\:\  \     /:|:|  |      /:/\:\  \     /:/\ \  \ `,
-    String.raw`      /::\  \   /::\~\:\  \   /::\~\:\  \   /:/|:|  |__   /:/  \:\__\   _\:\~\ \  \ `,
-    String.raw`     /:/\:\__\ /:/\:\ \:\__\ /:/\:\ \:\__\ /:/ |:| /\__\ /:/__/ \:|__| /\ \:\ \ \__\ `,
-    String.raw`    /:/  \/__/ \/_|::\/:/  / \:\~\:\ \/__/ \/__|:|/:/  / \:\  \ /:/  / \:\ \:\ \/__/ `,
-    String.raw`   /:/  /         |:|::/  /   \:\ \:\__\       |:/:/  /   \:\  /:/  /   \:\ \:\__\ `,
-    String.raw`   \/__/          |:|\/__/     \:\ \/__/       |::/  /     \:\/:/  /     \:\/:/  / `,
-    String.raw`                  |:|  |        \:\__\         /:/  /       \::/__/       \::/  / `,
-    String.raw`                   \|__|         \/__/         \/__/                       \/__/ `,
+    String.raw`   ___           ___           ___           ___           ___           ___ `,
+    String.raw`  /\  \         /\  \         /\  \         /\__\         /\  \         /\  \ `,
+    String.raw`  \:\  \       /::\  \       /::\  \       /::|  |       /::\  \       /::\  \ `,
+    String.raw`   \:\  \     /:/\:\  \     /:/\:\  \     /:|:|  |      /:/\:\  \     /:/\ \  \ `,
+    String.raw`   /::\  \   /::\~\:\  \   /::\~\:\  \   /:/|:|  |__   /:/  \:\__\   _\:\~\ \  \ `,
+    String.raw`  /:/\:\__\ /:/\:\ \:\__\ /:/\:\ \:\__\ /:/ |:| /\__\ /:/__/ \:|__| /\ \:\ \ \__\ `,
+    String.raw` /:/  \/__/ \/_|::\/:/  / \:\~\:\ \/__/ \/__|:|/:/  / \:\  \ /:/  / \:\ \:\ \/__/ `,
+    String.raw`/:/  /         |:|::/  /   \:\ \:\__\       |:/:/  /   \:\  /:/  /   \:\ \:\__\ `,
+    String.raw`\/__/          |:|\/__/     \:\ \/__/       |::/  /     \:\/:/  /     \:\/:/  / `,
+    String.raw`               |:|  |        \:\__\         /:/  /       \::/__/       \::/  / `,
+    String.raw`              \|__|         \/__/         \/__/                       \/__/ `,
 ];
 
 let consoleMessages = [];
@@ -69,23 +69,43 @@ const translations = {
 
     pt: {
         // BOOT SEQUENCE
-        "WELCOME VISITOR. BOOTING UP SOON.": "BEM-VINDO, VISITANTE. INICIALIZANDO...",
-        "LOADING SYSTEM DATA": "CARREGANDO DADOS DO SISTEMA",
-        "LOADING IMAGES": "CARREGANDO IMAGENS",
-        "LOADING KNOWLEDGE": "CARREGANDO CONHECIMENTO",
-        "LOADING REFERENCES": "CARREGANDO REFERÊNCIAS",
-        "INITIALIZING PROJECTS": "INICIALIZANDO PROJETOS",
-        "SEARCHING FOR MISSING SEMICOLONS": "PROCURANDO PONTO E VÍRGULA PERDIDO",
-        "LOADING QUESTIONABLE DECISIONS": "CARREGANDO DECISÕES QUESTIONÁVEIS",
-        "CALIBRATING LIFE CHOICES": "CALIBRANDO ESCOLHAS DE VIDA",
-        "TYDING THINGS UP": "ORGANIZANDO A BAGUNÇA",
+        "Press the power button to boot up the BACKSTAGE OS portfolio.": "Aperte o botão de ligar para iniciar o portfólio BACKSTAGE OS.",
+
+        "WELCOME VISITOR. BOOTING UP SOON. /": "BEM-VINDO, VISITANTE. INICIALIZANDO...  /",
+        "WELCOME VISITOR. BOOTING UP SOON. -": "BEM-VINDO, VISITANTE. INICIALIZANDO...  -",
+        "WELCOME VISITOR. BOOTING UP SOON. |": "BEM-VINDO, VISITANTE. INICIALIZANDO...  |",
+
+        "BACKSTAGE BIOS VERSION 6.7.0": "BACKSTAGE BIOS VERSÃO 6.7.0",
+        "COPYRIGHT (C) 2026 THEBACKSTAGEDEV": "DIREITOS AUTORAIS (C) 2026 THEBACKSTAGEDEV",
+
+        "CPU: BACK SX253": "CPU: BACK SX253",
+        "MEMORY: 16384 KB": "MEMÓRIA: 16384 KB",
+
+        "INITIALIZING MEMORY": "INICIALIZANDO MEMÓRIA",
+        "CHECKING STORAGE": "VERIFICANDO ARMAZENAMENTO",
+        "CHECKING DISPLAY": "VERIFICANDO MONITOR",
+        "INITIALIZING INPUT": "INICIALIZANDO DISPOSITIVOS DE ENTRADA",
+
+        "ALL SYSTEM CHECKS PASSED.": "TODOS OS TESTES DO SISTEMA FORAM APROVADOS.",
+        "STARTING BACKSTAGE OS...": "INICIANDO O BACKSTAGE OS...",
+
+        [String.raw`WELCOME VISITOR. BOOTING UP SOON. \ `]: String.raw`BEM-VINDO, VISITANTE. INICIALIZANDO...  \ `,
+        "[ OK ] LOADING SYSTEM DATA": "[OK] CARREGANDO DADOS DO SISTEMA",
+        "[ OK ] LOADING IMAGES": "[OK] CARREGANDO IMAGENS",
+        "[ OK ] LOADING KNOWLEDGE": "[OK] CARREGANDO CONHECIMENTO",
+        "[ OK ] LOADING REFERENCES": "[OK] CARREGANDO REFERÊNCIAS",
+        "[ OK ] INITIALIZING PROJECTS": "[OK] INICIALIZANDO PROJETOS",
+        "[ OK ] SEARCHING FOR MISSING SEMICOLONS": "[OK] PROCURANDO PONTO E VÍRGULA PERDIDO",
+        "[ OK ] LOADING QUESTIONABLE DECISIONS": "[OK] CARREGANDO DECISÕES QUESTIONÁVEIS",
+        "[ OK ] CALIBRATING LIFE CHOICES": "[OK] CALIBRANDO ESCOLHAS DE VIDA",
+        "[ OK ] TYDING THINGS UP": "[OK] ORGANIZANDO A BAGUNÇA",
 
         // LOGO
         "|        MASSIVE NERD         |  OPERATING SYSTEM V1.0.0 |   LOTS OF PROJECTS   |":
-        "|        GRANDE NERD          |  SISTEMA OPERACIONAL 1.0 |   MUITOS PROJETOS    |",
+        "|         GRANDE NERD         |  SISTEMA OPERACIONAL 1.0 |   MUITOS PROJETOS    |",
 
         "|  (LEARNS ABOUT EVERYTHING)  |    BY THEBACKSTAGEDEV    |    (MORE TO COME)    |":
-        "| (APRENDE SOBRE TUDO)        |    POR THEBACKSTAGEDEV   |    (MAIS POR VIR)    |",
+        "|     (APRENDE SOBRE TUDO)    |    POR THEBACKSTAGEDEV   |    (MAIS POR VIR)    |",
 
         // ABOUT SECTION DIVIDERS
         "-+----------[01] IDENTITY---------+-":
@@ -167,6 +187,10 @@ const translations = {
         "ALIAS:      THEBACKSTAGEDEV": "APELIDO:    THEBACKSTAGEDEV",
         "ROLE:       Aspiring Software Developer": "FUNÇÃO:     Desenvolvedor de Software em Formação",
         "LOCATION:   Rio Grande do Sul, Brazil": "LOCAL:      Rio Grande do Sul, Brasil",
+        
+        "ACTIVE": "ATIVO",
+        "ENDED": "CONCLUÍDO",
+        "PAUSED": "PARADO",
 
         "BIOGRAPHY:": "BIOGRAFIA:",
         "Hey there! I am TheBackstageDev.": "Olá! Eu sou o TheBackstageDev.",
@@ -209,8 +233,8 @@ const translations = {
         "written in C++, which I started in 2024.": "escrita em C++, que comecei em 2024.",
         "It was my first major C++ project.": "Foi meu primeiro grande projeto em C++.",
         "It taught me many lessons I still carry today,": "Ele me ensinou muitas coisas que ainda levo comigo,",
-        "including memory-layout-oriented programming": "incluindo programação orientada à organização da memória",
-        "and approaches beyond traditional OOP.": "e abordagens que vão além da POO tradicional.",
+        "including memory-layout-oriented programming": "incluindo memory-layout oriented programming",
+        "and approaches beyond traditional OOP.": "e abordagens que vão além da OOP tradicional.",
 
         // ABOUT: PHILOSOPHY
         "PHILOSOPHY": "FILOSOFIA",
@@ -262,7 +286,7 @@ const translations = {
         " - Git and Github": " - Git e GitHub",
         " - Visual Studio Code": " - Visual Studio Code",
         "LANGUAGES:": "IDIOMAS:",
-        " - Brazillian Portuguese (Native)": " - Português Brasileiro (Nativo)",
+        " - Brazillian Portuguese (Native)": " - Português (Nativo)",
         " - English (Fluent)": " - Inglês (Fluente)",
         " - Spanish (Intermediate)": " - Espanhol (Intermediário)",
         " - French (Beginner)": " - Francês (Iniciante)",
@@ -276,7 +300,7 @@ const translations = {
         "[04] Learn Music Theory.": "[04] Aprender Teoria Musical.",
         "[05] Finish my ongoing story rewrite.": "[05] Terminar a reescrita da minha história.",
         "[06] Find someone special to share life with.": "[06] Encontrar alguém especial para compartilhar a vida.",
-        "     (Something has to remain for the Beta!)": "     (Algo precisa ficar para a versão Beta!)",
+        "     (Something has to remain for the Beta!)": "     (Algo tem que sobrar pro Betinha!)",
         "[07] Find fulfilling and well-paying work.": "[07] Encontrar um trabalho gratificante e bem remunerado.",
 
         // ABOUT: FINAL REMARKS
@@ -313,7 +337,7 @@ const translations = {
         "TARS AI": "TARS AI",
         "The Backstage of Reality (TBOR)": "The Backstage of Reality (TBOR)",
 
-        "REWRITING": "EM REESCRITA",
+        "REWRITING": "REESCREVENDO",
         "IN DEVELOPMENT": "EM DESENVOLVIMENTO",
         "PAUSED": "PAUSADO",
         "ENDED": "ENCERRADO",
@@ -340,7 +364,7 @@ const translations = {
         "FEED-FOWARD NEURAL NETWORK THAT READS MNIST NUMBERS.": "REDE NEURAL FEEDFORWARD QUE RECONHECE NÚMEROS DO MNIST.",
         "CHECKERS AIS THAT USE EITHER NEURAL NETWORKS OR MINMAX.": "IAS DE DAMAS QUE UTILIZAM REDES NEURAIS OU MINIMAX.",
 
-        "MY FIRST TRUE CODING EXPERIENCE (2021 - 2023)": "MINHA PRIMEIRA VERDADEIRA EXPERIÊNCIA COM PROGRAMAÇÃO (2021 - 2023)",
+        "MY FIRST TRUE CODING EXPERIENCE": "MINHA PRIMEIRA EXPERIÊNCIA COM PROGRAMAÇÃO",
         "IT IS A GAME ABOUT THE BACKROOMS CREEPY PASTA": "É UM JOGO BASEADO NA CREEPYPASTA DAS BACKROOMS"
     }
 };
@@ -1256,7 +1280,7 @@ async function postSequence()
 
     addMessage(".");
     addMessage("BACKSTAGE BIOS VERSION 6.7.0", "title");
-    addMessage("COPYRIGHT (C) 2026 THEBACKSTAGEDEV");
+    addMessage("COPYRIGHT (C) 2026 THEBACKSTAGEDEV", "title");
     addMessage(".");
 
     addMessage("CPU: BACK SX253");
@@ -1316,10 +1340,12 @@ document.addEventListener("keydown", keyboardCommands);
 
 // START SYSTEM
 
+let bootText = document.getElementById("boottext");
 const powerButton = document.getElementById("power-button");
-const bootText = document.getElementById("boottext");
 const crtScreen = document.getElementById("crt-screen");
 const scanLine = document.getElementById("scan-line");
+
+bootText.innerText = translate(bootText.innerText);
 
 powerButton.addEventListener("click", async () => {
     powerButton.disabled = true;
