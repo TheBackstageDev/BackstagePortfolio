@@ -45,6 +45,10 @@ main {
     filter: url(#crt-filter);
 }
 
+p {
+    font-size: medium;
+}
+
 #console-output {
     position: absolute;
     left: 13.1%;
@@ -307,17 +311,17 @@ html {
 
 @keyframes screenboot {
     0% {
-        clip-path: inset(49.5% 10% 49.5% 10%);
+        clip-path: inset(49.5% 5% 49.5% 5%);
         filter: brightness(5);
     }
 
     20% {
-        clip-path: inset(49% 10% 49% 10%);
+        clip-path: inset(49% 5% 49% 5%);
         filter: brightness(8);
     }
 
     65% {
-        clip-path: inset(11% 9% 30% 10%);
+        clip-path: inset(11% 9% 30% 5%);
         filter: brightness(4);
     }
 
@@ -326,7 +330,7 @@ html {
     }
 
     100% {
-        clip-path: inset(11% 9% 30% 10%);
+        clip-path: inset(11% 9% 30% 5%);
         filter: brightness(1);
     }
 }

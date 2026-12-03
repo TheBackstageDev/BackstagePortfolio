@@ -16,17 +16,17 @@ const logo = [
 ];
 
 const begalogo = [
-    String.raw`   ___           ___           ___           ___           ___           ___ `,
-    String.raw`  /\  \         /\  \         /\  \         /\__\         /\  \         /\  \ `,
-    String.raw`  \:\  \       /::\  \       /::\  \       /::|  |       /::\  \       /::\  \ `,
-    String.raw`   \:\  \     /:/\:\  \     /:/\:\  \     /:|:|  |      /:/\:\  \     /:/\ \  \ `,
-    String.raw`   /::\  \   /::\~\:\  \   /::\~\:\  \   /:/|:|  |__   /:/  \:\__\   _\:\~\ \  \ `,
+    String.raw`   ___           ___           ___           ___           ___           ___      `,
+    String.raw`  /\  \         /\  \         /\  \         /\__\         /\  \         /\  \     `,
+    String.raw`  \:\  \       /::\  \       /::\  \       /::|  |       /::\  \       /::\  \    `,
+    String.raw`   \:\  \     /:/\:\  \     /:/\:\  \     /:|:|  |      /:/\:\  \     /:/\ \  \   `,
+    String.raw`   /::\  \   /::\~\:\  \   /::\~\:\  \   /:/|:|  |__   /:/  \:\__\   _\:\~\ \  \  `,
     String.raw`  /:/\:\__\ /:/\:\ \:\__\ /:/\:\ \:\__\ /:/ |:| /\__\ /:/__/ \:|__| /\ \:\ \ \__\ `,
     String.raw` /:/  \/__/ \/_|::\/:/  / \:\~\:\ \/__/ \/__|:|/:/  / \:\  \ /:/  / \:\ \:\ \/__/ `,
-    String.raw`/:/  /         |:|::/  /   \:\ \:\__\       |:/:/  /   \:\  /:/  /   \:\ \:\__\ `,
-    String.raw`\/__/          |:|\/__/     \:\ \/__/       |::/  /     \:\/:/  /     \:\/:/  / `,
-    String.raw`               |:|  |        \:\__\         /:/  /       \::/__/       \::/  / `,
-    String.raw`              \|__|         \/__/         \/__/                       \/__/ `,
+    String.raw`/:/  /         |:|::/  /   \:\ \:\__\       |:/:/  /   \:\  /:/  /   \:\ \:\__\   `,
+    String.raw`\/__/          |:|\/__/     \:\ \/__/       |::/  /     \:\/:/  /     \:\/:/  /   `,
+    String.raw`               |:|  |        \:\__\         /:/  /       \::/__/       \::/  /    `,
+    String.raw`                \|__|         \/__/         \/__/                       \/__/     `,
 ];
 
 let consoleMessages = [];
@@ -555,14 +555,6 @@ function executeCommand()
 
 function keyboardCommands(event)
 {
-    if (event.key.toLowerCase() === "l")
-    {
-        event.preventDefault();
-
-        setLanguage(currentLanguage === "en" ? "pt" : "en");
-        return;
-    }
-
     if (currentMode === "STARTUP" || currentMode === "SHUTDOWN")
         return;
 
@@ -611,7 +603,6 @@ function keyboardCommands(event)
 
             commandBuffer += event.key;
             renderCommandPrompt();
-            clicksound.play();
         }
 
         return;
@@ -708,6 +699,14 @@ function keyboardCommands(event)
         currentProjectIndex = -1;
         
         clicksound.play();
+    }
+
+    if (event.key.toLowerCase() === "l")
+    {
+        event.preventDefault();
+
+        setLanguage(currentLanguage === "en" ? "pt" : "en");
+        return;
     }
 }
 
@@ -1351,21 +1350,23 @@ powerButton.addEventListener("click", async () => {
     powerButton.disabled = true;
 
     crtScreen.classList.remove("none");
-    scanLine.classList.remove("none");
-
     crtScreen.classList.add("crt-powerup");
     bootText.classList.add("none");
-
+    
     bootsound.play();
     fansound.play();
-
+    
     await new Promise(resolve => {
         crtScreen.addEventListener("animationend", resolve, { once: true });
     });
 
+    scanLine.classList.remove("none");
+
     await startupSequence();
     await postSequence();
     startupsound.play();
+
+    output.focus();
 });
 
 runConsole();
