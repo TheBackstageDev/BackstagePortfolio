@@ -680,13 +680,18 @@ function keyboardCommands(event)
             event.preventDefault();
 
             updateMessage(commandPromptIndex, `${getPath(currentDir)}> ${commandBuffer}`, true);
+
             executeCommand();
 
             commandBuffer = "";
             commandPromptIndex = -1;
 
             if (commandMode)
+            {
+                commandPromptIndex = -1;
+                addMessage(".");
                 renderCommandPrompt();
+            }
 
             clicksound.play();
         }
