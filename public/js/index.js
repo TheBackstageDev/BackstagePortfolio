@@ -53,6 +53,7 @@ const startupsound = document.getElementById("startup-sound");
 const bootsound = document.getElementById("boot-sound");
 const fansound = document.getElementById("fan-sound");
 const clicksound = document.getElementById("click-sound");
+const shutdownsound = document.getElementById("shutdown-sound");
 
 // GLOBAL VARIABLES
 let currentMode = modes[0];
@@ -477,32 +478,127 @@ let commandMode = false;
 let commandBuffer = "";
 let commandPromptIndex = -1;
 
+let consoleKeyPressed = false;
+
 function renderHelp()
 {
-    addMessage("AVAILABLE COMMANDS", "title");
+    const commands = [
+        ["HELP", "Displays this help information."],
+        ["DIR", "Displays files and directories."],
+        ["CD", "Changes the current directory."],
+        ["TREE", "Displays the directory structure."],
+        ["TYPE", "Displays the contents of a text file."],
+        ["PWD", "Displays the current directory path."],
+        ["CLR", "Clears the console."],
+        ["VER", "Displays the operating system version."],
+        ["DATE", "Displays the current date."],
+        ["TIME", "Displays the current time."],
+        ["HOSTNAME", "Displays the computer name."],
+        ["WHOAMI", "Displays information about the current user."],
+        ["ECHO", "Displays a message."],
+        ["EXIT", "Exits command mode."]
+    ];
+
+    addMessage("BACKSTAGE OS COMMAND INTERPRETER");
+    addMessage("AVAILABLE COMMANDS:");
     addMessage(".");
 
-    addMessage("HELP       - DISPLAY AVAILABLE COMMANDS");
-    addMessage(".");
+    commands.forEach(([name, description]) => {
+        addMessage(`${name.padEnd(12)} ${description}`);
+    });
 
-    addMessage("CLR      - CLEAR TERMINAL");
-    addMessage("ECHO       - DISPLAY A MESSAGE");
-    addMessage("VERSION    - DISPLAY SYSTEM VERSION");
-    addMessage("DIR        - DISPLAY CURRENT LOCATION");
-    addMessage("EXIT       - RETURN HOME");
+    addMessage(".");
+    addMessage("OPTIONAL ARGUMENTS:");
+    addMessage("-A           Displays hidden files and directories.");
 }
 
 function renderCommandPrompt()
 {
-    if (commandPromptIndex === -1)
-        commandPromptIndex = addMessage("", "command");
+    if (commandPromptIndex == -1)
+        commandPromptIndex = addMessage(`${getPath(currentDir)}> _`, "command", true);
 
-    updateMessage(
-        commandPromptIndex,
-        `C:/USER> ${commandBuffer}_`
-    );
+    if (consoleKeyPressed)
+    {
+        updateMessage(commandPromptIndex, `${getPath(currentDir)}> ${commandBuffer}_`, true);
+        consoleKeyPressed = false;
+    }
 
     renderConsole();
+}
+
+const bsodSound = document.getElementById("bsod-sound");
+
+let computerCrashed = false;
+
+let bsod = null;
+
+async function crashComputer()
+{
+    if (computerCrashed)
+        return;
+
+    computerCrashed = true;
+
+    commandMode = false;
+    commandBuffer = "";
+
+    clearConsole();
+
+    crtScreen.classList.add("crt-crashing");
+
+    bsodSound.currentTime = 0;
+    bsodSound.play().catch(() => {});
+
+    await new Promise(resolve => setTimeout(resolve, 500));
+
+    crtScreen.classList.remove("crt-crashing");
+    crtScreen.classList.add("crt-powerup");
+
+    bsod = document.createElement("div");
+
+    bsod.className = "bsod-screen";
+    bsod.innerHTML = `
+        <div class="bsod-title">
+            BACKSTAGE OS
+        </div>
+
+        <p>
+            A fatal exception has occurred at 0028:C0011E36
+            in VXD KERNEL32(01) + 00010E36.
+        </p>
+
+        <p>
+            The current application will be terminated.
+        </p>
+
+        <p>
+            SYSTEM ERROR: 0x0000007F
+        </p>
+
+        <p>
+            UNEXPECTED_KERNEL_MODE_TRAP
+        </p>
+
+        <p>
+            If this is the first time you've seen this error
+            screen (or you're playing around),\n restart your computer.
+        </p>
+
+        <p>
+            If this screen appears again, contact your
+            system administrator.
+        </p>
+    `;
+    
+    crtScreen.appendChild(bsod);
+    
+    crtScreen.classList.add("crt-powerup");
+
+    await new Promise(resolve => {
+        crtScreen.addEventListener("animationend", resolve, { once: true });
+    });
+
+    crtScreen.classList.remove("crt-powerup");
 }
 
 function executeCommand()
@@ -514,6 +610,8 @@ function executeCommand()
 
     if (name === "")
         return;
+
+    const showHidden = args.some(arg => arg.toLowerCase() === "-a");
 
     switch (name)
     {
@@ -537,17 +635,32 @@ function executeCommand()
             addMessage("BACKSTAGE OS VERSION 1.0.0");
             break;
             
-        case "pwd":
-            addMessage(stringLocation() || "C:/USER");
+        case "tree":
+            printTree(showHidden, addMessage);
+            break;
+
+        case "dir":
+            printDir(currentDir, showHidden, addMessage);
+            break;
+        
+        case "cd":
+            enterDir(args.join(" "));
+            break;
+
+        case "type":
+            openFile(args.join(" "), addMessage);
             break;
 
         case "exit":
             commandMode = false;
-            commandPromptIndex = -1;
             changeMode(2);
             break;
 
-        default:
+        case "crash":
+            crashComputer();
+            break;
+
+        default:            
             addMessage(`UNKNOWN COMMAND: ${command}`, "error");
             break;
     }
@@ -558,7 +671,7 @@ function keyboardCommands(event)
     if (currentMode === "STARTUP" || currentMode === "SHUTDOWN")
         return;
 
-    clicksound.pause();
+    clicksound.currentTime = 0;
 
     if (commandMode)
     {
@@ -566,11 +679,7 @@ function keyboardCommands(event)
         {
             event.preventDefault();
 
-            updateMessage(
-                commandPromptIndex,
-                `C:/USER> ${commandBuffer}`
-            );
-
+            updateMessage(commandPromptIndex, `${getPath(currentDir)}> ${commandBuffer}`, true);
             executeCommand();
 
             commandBuffer = "";
@@ -578,6 +687,7 @@ function keyboardCommands(event)
 
             if (commandMode)
                 renderCommandPrompt();
+
             clicksound.play();
         }
         else if (event.key === "Backspace")
@@ -604,7 +714,8 @@ function keyboardCommands(event)
             commandBuffer += event.key;
             renderCommandPrompt();
         }
-
+        
+        consoleKeyPressed = true;
         return;
     }
 
@@ -620,7 +731,7 @@ function keyboardCommands(event)
 
         addMessage("WELCOME TO COMMAND MODE.", "title");
         addMessage("TYPE HELP FOR AVAILABLE COMMANDS.");
-        addMessage("");
+        addMessage(".");
 
         commandPromptIndex = addMessage("C:/USER> _", "command");
 
@@ -710,7 +821,7 @@ function keyboardCommands(event)
     }
 }
 
-async function startupSequence()
+async function startupSequence(id)
 {
     changeMode(1);
     clearConsole();
@@ -737,6 +848,9 @@ async function startupSequence()
         renderConsole();
 
         await sleep(100);
+        
+        if (bootID != id)
+            return;
     }
 
     clearConsole();
@@ -764,8 +878,11 @@ async function startupSequence()
 
     for (let i = 0; i < loadingTasks.length; i++)
     {
-        let random = 300 + getRandomArbitrary(200, 500);
+        let random = 100 + getRandomArbitrary(200, 500);
         await sleep(random);
+
+        if (bootID != id)
+            return;
 
         const progress = Math.round(
             ((i + 1) / loadingTasks.length) * 100
@@ -788,11 +905,14 @@ async function startupSequence()
 
     // COMPLETION
 
-    await sleep(1000);
+    await sleep(500);
+
+    if (bootID != id)
+        return;
 
     clearConsole();
 
-    await sleep(1000);
+    await sleep(500);
 }
 
 // PAGES
@@ -834,26 +954,6 @@ function renderHome()
     addMessage("[L] CHANGE LANGUAGE");
     addMessage("[UP/DOWN] SELECT   [ENTER] OPEN");
     addMessage("[1-3] QUICK ACCESS   [:] TERMINAL");
-    addMessage("[ESC] RETURN HOME");
-}
-
-function renderAbout()
-{
-    addMessage(stringLocation(), "title");
-    addMessage("ABOUT", "title");
-    addMessage(".");
-
-    addMessage("A DEVELOPER AND LIFELONG LEARNER.");
-    addMessage("INTERESTED IN SOFTWARE, SCIENCE,");
-    addMessage("ENGINEERING, MATHEMATICS AND LANGUAGES.");
-    addMessage(".");
-
-    addMessage("THIS WEBSITE IS A SMALL REPRESENTATION");
-    addMessage("OF MY PROJECTS, INTERESTS AND IDEAS.");
-    addMessage(".");
-
-    addMessage("MORE INFORMATION COMING SOON.");
-    addMessage("");
     addMessage("[ESC] RETURN HOME");
 }
 
@@ -1064,7 +1164,7 @@ function renderAbout()
     addMessage(" ----------------------------------------");
     addMessage(" LANGUAGE       EXPERIENCE       STATUS");
     addMessage(" ----------------------------------------");
-    addMessage(" C              █████░░░░░       ACTIVE");
+    addMessage(" C              ███████░░░       ACTIVE");
     addMessage(" C++            █████████░       ACTIVE");
     addMessage(" Lua            ████████░░       ACTIVE");
     addMessage(" JavaScript     ███████░░░       ACTIVE");
@@ -1140,7 +1240,7 @@ function renderContact()
     addMessage("CONTACT CHANNELS");
     addMessage("EMAIL:       gabevegarath@gmail.com");
     addMessage("GITHUB:      github.com/TheBackstageDev");
-    //addMessage("LINKEDIN:    YOUR_LINKEDIN_HERE");
+    //addMessage("LINKEDIN:  ");
     addMessage(".");
 
     addMessage("AVAILABILITY");
@@ -1207,10 +1307,10 @@ function renderPage(mode)
 // CONSOLE
 let overwriterender = true;
 
-function addMessage(text, type = "system")
+function addMessage(text, type = "system", normalcase)
 {
     const message = {
-        text: translate(String(text)).toUpperCase(),
+        text: normalcase ? translate(String(text)) : translate(String(text)).toUpperCase(),
         type: type
     };
 
@@ -1220,13 +1320,12 @@ function addMessage(text, type = "system")
     return consoleMessages.length - 1;
 }
 
-function updateMessage(index, text)
+function updateMessage(index, text, normalcase)
 {
     if (!consoleMessages[index])
         return;
 
-    consoleMessages[index].text =
-        translate(String(text)).toUpperCase();
+    consoleMessages[index].text = normalcase ? translate(String(text)) : translate(String(text)).toUpperCase();
 
     overwriterender = true;
 }
@@ -1268,8 +1367,11 @@ function renderConsole()
     overwriterender = false;
 }
 
-async function postSequence() 
+async function postSequence(id) 
 {
+    if (bootID != id)
+        return;
+
     changeMode(1);
     clearConsole();
 
@@ -1296,6 +1398,9 @@ async function postSequence()
     for (const task of tasks) {
         addMessage(task + " .............. OK");
         renderConsole();
+        if (bootID != id)
+            return;
+
         await sleep(350);
     }
 
@@ -1304,12 +1409,24 @@ async function postSequence()
     addMessage("STARTING BACKSTAGE OS...");
 
     renderConsole();
-    await sleep(1000);
+    await sleep(500);
+
+    if (bootID != id)
+        return;
 
     clearConsole();
 
-    await sleep(1000);
+    await sleep(500);
+
+    if (bootID != id)
+        return;
+
     changeMode(2);
+
+    if (bootID != id)
+        return;
+
+    startupsound.play();
 }
 
 async function runConsole() 
@@ -1346,27 +1463,66 @@ const scanLine = document.getElementById("scan-line");
 
 bootText.innerText = translate(bootText.innerText);
 
-powerButton.addEventListener("click", async () => {
-    powerButton.disabled = true;
+let booting = true;
+let bootID = 0;
 
-    crtScreen.classList.remove("none");
-    crtScreen.classList.add("crt-powerup");
-    bootText.classList.add("none");
+powerButton.addEventListener("click", async () => {
+    if (booting)
+    {
+        booting = false;
+        const id = ++bootID;
+
+        crtScreen.classList.remove("none");
+        crtScreen.classList.add("crt-powerup");
+        bootText.classList.add("none");
+        
+        bootsound.play();
+        fansound.play();
+        
+        await new Promise(resolve => {
+            crtScreen.addEventListener("animationend", resolve, { once: true });
+        });
+
+        if (bootID != id)
+            return;
+
+        scanLine.classList.remove("none");
+        crtScreen.classList.remove("crt-powerup");
     
-    bootsound.play();
-    fansound.play();
+        await startupSequence(id);
+        await postSequence(id);
     
+        output.focus();
+        return;
+    }
+
+    bootID++;
+    changeMode(0);
+
+    scanLine.classList.add("none");
+    crtScreen.classList.add("crt-shutdown");
+
     await new Promise(resolve => {
         crtScreen.addEventListener("animationend", resolve, { once: true });
     });
 
-    scanLine.classList.remove("none");
+    crtScreen.classList.remove("crt-shutdown");
+    crtScreen.classList.add("none");
+    
+    shutdownsound.currentTime = 0;
+    shutdownsound.play();
 
-    await startupSequence();
-    await postSequence();
-    startupsound.play();
+    bootsound.pause();
+    bootsound.currentTime = 0;
 
-    output.focus();
+    fansound.pause();
+    const bsod = crtScreen.querySelector(".bsod-screen");
+
+    if (bsod)
+        bsod.remove();
+
+    booting = true;
 });
 
+initFilesystem();
 runConsole();

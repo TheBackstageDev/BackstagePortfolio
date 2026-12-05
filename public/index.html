@@ -7,12 +7,19 @@
         <title>TheBackstageDev's Tavern</title>
     </head>
     <body>
-        <svg width="128" height="128" style="display: none;">
+        <svg width="0" height="0" style="position: absolute;">
             <defs>
-                <filter id="crt-filter">
+                <filter
+                    id="crt-filter"
+                    x="-10%"
+                    y="-10%"
+                    width="120%"
+                    height="120%"
+                    color-interpolation-filters="sRGB"
+                >
                     <feImage
                         href="assets/sphere.png"
-                        result="map"
+                        result="displacement-map"
                         x="0"
                         y="0"
                         width="100%"
@@ -22,11 +29,17 @@
 
                     <feDisplacementMap
                         in="SourceGraphic"
-                        in2="map"
-                        scale="510"
+                        in2="displacement-map"
+                        scale="5"
                         xChannelSelector="R"
                         yChannelSelector="G"
                         result="distorted"
+                    />
+
+                    <feComposite
+                        in="distorted"
+                        in2="SourceGraphic"
+                        operator="over"
                     />
                 </filter>
             </defs>
@@ -51,6 +64,8 @@
     <audio id="boot-sound" src="assets/sounds/boot.mp3" preload="auto"></audio>
     <audio id="startup-sound" src="assets/sounds/startup.mp3" preload="auto"></audio>
     <audio id="click-sound" src="assets/sounds/click.mp3" preload="auto"></audio>
+    <audio id="shutdown-sound" src="assets/sounds/shutdown.mp3" preload="auto"></audio>
+    <audio id="bsod-sound" src="assets/sounds/bsod.mp3" preload="auto"></audio>
 
     <script src="js/asciiconverter.js"></script>
     <script src="js/pageVisuals.js"></script>
