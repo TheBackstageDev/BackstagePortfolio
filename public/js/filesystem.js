@@ -71,7 +71,7 @@ function enterDir(name)
 
     const directory = currentDir.children.find(child =>
         child.type === "DIRECTORY" &&
-        child.name.toLowerCase() === name.toLowerCase()
+        child.name === name
     );
 
     if (!directory)

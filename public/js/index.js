@@ -488,7 +488,6 @@ function renderHelp()
         ["CD", "Changes the current directory."],
         ["TREE", "Displays the directory structure."],
         ["TYPE", "Displays the contents of a text file."],
-        ["PWD", "Displays the current directory path."],
         ["CLR", "Clears the console."],
         ["VER", "Displays the operating system version."],
         ["DATE", "Displays the current date."],
@@ -514,15 +513,13 @@ function renderHelp()
 
 function renderCommandPrompt()
 {
-    if (commandPromptIndex == -1)
-        commandPromptIndex = addMessage(`${getPath(currentDir)}> _`, "command", true);
-
     if (consoleKeyPressed)
     {
         updateMessage(commandPromptIndex, `${getPath(currentDir)}> ${commandBuffer}_`, true);
         consoleKeyPressed = false;
     }
 
+    output.scrollTop = output.scrollHeight;
     renderConsole();
 }
 
@@ -680,18 +677,14 @@ function keyboardCommands(event)
             event.preventDefault();
 
             updateMessage(commandPromptIndex, `${getPath(currentDir)}> ${commandBuffer}`, true);
-
             executeCommand();
 
             commandBuffer = "";
-            commandPromptIndex = -1;
 
-            if (commandMode)
-            {
-                commandPromptIndex = -1;
-                addMessage(".");
-                renderCommandPrompt();
-            }
+            commandPromptIndex = addMessage("h", "command");
+            consoleKeyPressed = true;
+
+            renderCommandPrompt();
 
             clicksound.play();
         }
@@ -708,6 +701,8 @@ function keyboardCommands(event)
             commandMode = false;
             commandBuffer = "";
             commandPromptIndex = -1;
+
+            currentDir = enterDir("..");
 
             changeMode(2);
             clicksound.play();
@@ -1527,6 +1522,11 @@ powerButton.addEventListener("click", async () => {
         bsod.remove();
 
     booting = true;
+    commandMode = false;
+    commandBuffer = "";
+    commandPromptIndex = -1;
+    
+    clearConsole();
 });
 
 initFilesystem();
