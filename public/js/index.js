@@ -680,11 +680,10 @@ function keyboardCommands(event)
             executeCommand();
 
             commandBuffer = "";
-
-            commandPromptIndex = addMessage("h", "command");
             consoleKeyPressed = true;
-
+            
             renderCommandPrompt();
+            commandPromptIndex = addMessage("h", "command");
 
             clicksound.play();
         }
